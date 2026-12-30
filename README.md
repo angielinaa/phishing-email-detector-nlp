@@ -1,4 +1,4 @@
-# Phishing Email Detection Using TF-IDF, Bi-LSTM, and DistilBERT
+﻿# Phishing Email Detection Using TF-IDF, Bi-LSTM, and DistilBERT
 
 ## Project Description
 Phishing emails trick people into giving away data or money. This project classifies an email
@@ -9,8 +9,8 @@ https://www.kaggle.com/datasets/avnbluefox/avn-phishing-email-classification-dat
 (59436 rows, 45367 after cleaning).
 
 ## Installation
-    git clone https://github.com/angielinaa/ml-uap
-    cd ml-uap
+    git clone https://github.com/angielinaa/phishing-email-detector-nlp
+    cd phishing-email-detector-nlp
     pip install pdm
     pdm install
     pdm run streamlit run app.py
