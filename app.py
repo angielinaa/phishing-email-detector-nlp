@@ -181,7 +181,7 @@ middle.markdown('<div class="wordmark"><span class="logo"></span><span class="br
 
 css = Path(__file__).with_name("style.css").read_text(encoding="utf-8")
 variables = "".join(f"--{n}:{c};" for n, c in zip(("bg", "card", "ink", "accent"), colors))
-block(f"<style>:root{{{variables}}}{css}</style>")
+block(f"<style>{css}\n:root{{{variables}}}</style>")  # @import must come first
 def cards(items):
     block('<div class="grid">' + "".join(
         f'<div class="card"><h4>{title}</h4>' + "".join(f"<p>{line}</p>" for line in lines) + "</div>"
@@ -191,13 +191,17 @@ def cards(items):
 with st.container(key="introslot"):  # always present, so the layout never jumps
     if "intro_done" not in state:
         state.intro_done = True
-        block('<div class="intro"><span class="logo big"></span><h2 class="brand">Phish<em>Guard</em></h2>'
-              '<p>Think before you click.</p></div>')
+        block('<div class="intro"><span class="logo big"></span></div>')
 
 with st.container(key="view-" + page.replace(" ", "-").lower()):
     if page == "Overview":
-        block('<div class="hero"><p class="eyebrow">Email threat analysis</p>'
-              '<h1>Think <em>before</em><br>you click.</h1></div>')
+        block('<div class="hero split"><div><p class="eyebrow">Email threat analysis</p>'
+              '<h1>Think <em>before</em><br>you click.</h1></div>'
+              '<div class="hero-side"><p>Check a suspicious email with four machine learning models '
+              'before you trust its links.</p><div class="stats">'
+              '<div><b>45,367</b><span>cleaned emails</span></div>'
+              '<div><b>4</b><span>models compared</span></div>'
+              '<div><b>0.9933</b><span>best test F1</span></div></div></div></div>')
     else:
         block(f'<div class="hero small"><h1>{"Check email" if page in CHECKS else page}</h1>'
               f'<p>{page if page in CHECKS else ""}</p></div>')

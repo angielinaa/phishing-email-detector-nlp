@@ -120,3 +120,29 @@ header[data-testid="stHeader"], footer { display: none; }
 .stApp .card p { font-size: .93rem; }
 .stApp [data-testid="stMarkdownContainer"] > p { font-size: .95rem; }
 [data-testid="stLayoutWrapper"]:has(> .st-key-introslot) { position: absolute; width: 0; height: 0; }
+
+/* use the full width of any screen */
+.stApp [data-testid="stMainBlockContainer"] { max-width: 100%; width: 100%; padding-left: clamp(1rem, 4vw, 6rem); padding-right: clamp(1rem, 4vw, 6rem); }
+.st-key-topbar { padding: .6rem clamp(1rem, 2.5vw, 3rem); }
+.st-key-topbar [data-testid="stColumn"]:last-child [data-testid="stElementContainer"] { width: 100% !important; }
+.st-key-topbar [data-testid="stColumn"]:last-child label { margin-left: auto; }
+.st-key-topbar [data-testid="stColumn"]:last-child [data-testid="stCheckbox"] { display: flex; justify-content: flex-end; width: 100%; }
+/* italic gradient letters need room, otherwise the last one is cut off */
+.stApp .brand em, .stApp .hero em { display: inline-block; padding: 0 .2em .1em .02em; margin-right: -.08em; }
+.stApp .hero.split { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 2rem 4rem; text-align: left; padding: clamp(2rem, 7vw, 7rem) 0 2rem; }
+.stApp .hero.split > div { flex: 1 1 320px; min-width: 0; }
+.stApp .hero.split h1 { font-size: clamp(3rem, 7.5vw, 9rem); line-height: .98; padding: 0; }
+.stApp .hero-side p { font-size: clamp(1rem, 1.3vw, 1.5rem); line-height: 1.6; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-top: 1.5rem; }
+.stats div { background: var(--card); border-radius: 18px; padding: 1rem; }
+.stats b { display: block; font-size: clamp(1.3rem, 2.4vw, 2.6rem); letter-spacing: -.04em; }
+.stats span { font-size: .8rem; opacity: .65; }
+.stApp h3 { text-align: left; }
+.stApp .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.stApp .card p, .stApp [data-testid="stMarkdownContainer"] > p { font-size: clamp(.95rem, 1vw, 1.15rem); }
+[data-testid="stImage"], [data-testid="stImage"] img, [data-testid="stFullScreenFrame"] { width: 100% !important; max-width: 100% !important; }
+/* intro: logo only, twice as large */
+.stApp .logo.big { width: 176px; height: 176px; }
+/* generous room around the italic word so its last letter can never be clipped */
+.stApp .brand { display: inline-block; white-space: nowrap; overflow: visible; }
+.stApp .brand em { padding: .1em .45em .15em .04em; margin-right: -.38em; overflow: visible; }
