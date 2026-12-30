@@ -261,7 +261,7 @@ with st.container(key="view-" + page.replace(" ", "-").lower()):
             else:
                 p = float(predictor.predict([text], model)[0])
                 kind, title = ("bad", "Likely phishing") if p >= threshold else ("good", "Likely legitimate")
-                block(f'<div class="result {kind}"><h3>{title}</h3><b>{percent(p)}</b>'
+                block(f'<div class="result {kind}"><h3>{title}</h3><b>{percent(p)}</b><p>phishing score</p>'
                       f'<div class="bar"><i style="width:{p * 100:.1f}%"></i></div>'
                       '<p>This is the model score, not proof. Very high values are common and can '
                       'still be wrong, especially for modern emails.</p></div>')
