@@ -8,7 +8,7 @@ import streamlit as st
 
 from phishing import PhishingPredictor
 
-st.set_page_config(page_title="PhishGuard", page_icon="🛡", layout="wide")
+st.set_page_config(page_title="Phishing Email Detector", page_icon="🛡", layout="wide")
 # edit colours here: background, card, text, accent
 THEMES = {"light": ("#ffffff", "#f5f5f7", "#1d1d1f", "#0066d6"),
           "dark": ("#000000", "#161618", "#f5f5f7", "#3ea6ff")}
@@ -177,7 +177,7 @@ with left.popover("☰ Menu"):
                     model_settings()
     menu_item("page", "Model performance")
 page, model, threshold = state.page, state.model, state.threshold
-middle.markdown('<div class="wordmark"><span class="logo"></span><span class="brand">Phish<em>Guard</em></span></div>', unsafe_allow_html=True)
+middle.markdown('<div class="wordmark"><span class="logo" role="img" aria-label="Phishing email detector"></span></div>', unsafe_allow_html=True)
 
 css = Path(__file__).with_name("style.css").read_text(encoding="utf-8")
 variables = "".join(f"--{n}:{c};" for n, c in zip(("bg", "card", "ink", "accent"), colors))

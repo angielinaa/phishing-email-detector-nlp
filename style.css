@@ -146,3 +146,4 @@ header[data-testid="stHeader"], footer { display: none; }
 /* generous room around the italic word so its last letter can never be clipped */
 .stApp .brand { display: inline-block; white-space: nowrap; overflow: visible; }
 .stApp .brand em { padding: .1em .45em .15em .04em; margin-right: -.38em; overflow: visible; }
+.wordmark .logo { width: 40px; height: 40px; }
