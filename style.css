@@ -147,3 +147,8 @@ header[data-testid="stHeader"], footer { display: none; }
 .stApp .brand { display: inline-block; white-space: nowrap; overflow: visible; }
 .stApp .brand em { padding: .1em .45em .15em .04em; margin-right: -.38em; overflow: visible; }
 .wordmark .logo { width: 40px; height: 40px; }
+/* top bar: fixed height, everything on one centre line */
+.st-key-topbar { height: 64px; padding-top: 0 !important; padding-bottom: 0 !important; justify-content: center; }
+.st-key-topbar [data-testid="stMarkdownContainer"] { margin: 0 !important; }
+.st-key-topbar .wordmark { height: 40px; margin: 0; }
+.st-key-topbar [data-testid="stColumn"] > [data-testid="stVerticalBlock"] { justify-content: center; }
